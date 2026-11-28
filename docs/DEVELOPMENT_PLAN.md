@@ -295,13 +295,18 @@ Order: each step is usable on its own.
 - [ ] App palette to the brand red `#D2454B` (`packages/design-system` palette, Q-10).
 - [ ] iPhone: Apple Developer account → TestFlight / App Store (Q-9, Q-16).
 
-### Student web app (ADR-0019, branch `pwa`, requested 2026-11-27)
+### Student web app (ADR-0019, requested 2026-11-27)
+
+One code base in `apps/mobile` for every way out: the web app (release tag → `rici-web` image),
+the Android APK (`scripts/build-release-apk.ps1`, ADR-0016) and later the stores (EAS, ADR-0005).
+Web-only code lives in `*.web.ts(x)` files; the choice between PWA and store apps is a deploy
+decision, not a code branch (owner 2026-11-28).
 
 - [x] Web storage: IndexedDB `LocalStore` (lessons, settings, practice progress) and the session in `localStorage`; persistent storage requested.
 - [x] Service worker (precache of the build, offline start, API never cached), manifest, icons, iOS meta tags; install hint on Home. Verified in headless Chrome 2026-11-27: worker active, 51 files cached, Home and Slovník load offline, Chrome offers installing.
 - [x] Same-origin API (`/api/*` forwarded by the proxy); web tab bar with icons; lessons download on any connection on the web.
 - [x] `rici-web` image (Caddy, CSP, caching), compose service, proxy site `app.rici.esprog.eu`, release workflow and smoke tests.
-- [x] DNS record `app.rici` and the updated `deploy.sh` on the server; released as **v0.3.0** on 2026-11-28 (also practice and the home page): `https://app.rici.esprog.eu` serves the app, `/api/v1/health` ok, lessons download from production. Released from branch `pwa` (not merged into `main` yet).
+- [x] DNS record `app.rici` and the updated `deploy.sh` on the server; released as **v0.3.0** on 2026-11-28 (also practice and the home page): `https://app.rici.esprog.eu` serves the app, `/api/v1/health` ok, lessons download from production. Branch `pwa` merged into `main` (fast-forward) and removed 2026-11-28.
 - [ ] Test on a real iPhone (Safari, Přidat na plochu, offline, Italian voice) and Android (Chrome install).
 - [ ] Notice in the app when a new version is ready ("Zavřete a otevřete aplikaci").
 - [ ] Decide whether to keep the APK download once the web app works (ADR-0016).
