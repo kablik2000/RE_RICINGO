@@ -307,9 +307,9 @@ decision, not a code branch (owner 2026-11-28).
 - [x] Same-origin API (`/api/*` forwarded by the proxy); web tab bar with icons; lessons download on any connection on the web.
 - [x] `rici-web` image (Caddy, CSP, caching), compose service, proxy site `app.rici.esprog.eu`, release workflow and smoke tests.
 - [x] DNS record `app.rici` and the updated `deploy.sh` on the server; released as **v0.3.0** on 2026-11-28 (also practice and the home page): `https://app.rici.esprog.eu` serves the app, `/api/v1/health` ok, lessons download from production. Branch `pwa` merged into `main` (fast-forward) and removed 2026-11-28.
-- [x] iPhone: tab bar under the home indicator (owner 2026-12-06). Expo Router gives zero insets on the web; the web app measures `env(safe-area-inset-*)` itself. Verified in headless Chrome with an iPhone safe area (34 pt bottom): tab labels 39 pt above the edge. Not released yet.
+- [x] iPhone: tab bar under the home indicator (owner 2026-12-06). Expo Router gives zero insets on the web; the web app measures `env(safe-area-inset-*)` itself. Verified in headless Chrome with an iPhone safe area (34 pt bottom): tab labels 39 pt above the edge. Released in **v0.3.1** on 2026-12-06 (the live app measures the same).
 - [ ] Test on a real iPhone (Safari, Přidat na plochu, offline, Italian voice) and Android (Chrome install).
-- [x] Notice on Home when a new version is downloaded, "Aktualizovat" switches to it and reloads (2026-12-06; verified in headless Chrome with two builds: the card appears, the tap removes the old cache and loads the new build). Not released yet.
+- [x] Notice on Home when a new version is downloaded, "Aktualizovat" switches to it and reloads (2026-12-06; verified in headless Chrome with two builds: the card appears, the tap removes the old cache and loads the new build). Released in **v0.3.1** on 2026-12-06.
 - [ ] Decide whether to keep the APK download once the web app works (ADR-0016).
 
 ### M9 — Stabilization & release 1.0
