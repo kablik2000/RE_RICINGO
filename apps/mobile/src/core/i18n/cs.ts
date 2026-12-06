@@ -59,6 +59,13 @@ export const cs = {
       action: 'Nainstalovat',
       dismiss: 'Teď ne',
     },
+    update: {
+      title: 'Je tu nová verze aplikace',
+      message:
+        'Ťukněte na Aktualizovat a aplikace se znovu načte. Lekce, pokrok i přihlášení zůstanou.',
+      action: 'Aktualizovat',
+      later: 'Později',
+    },
   },
   lessons: {
     title: 'Lekce',

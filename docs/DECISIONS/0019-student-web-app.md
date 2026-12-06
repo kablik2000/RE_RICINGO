@@ -24,7 +24,10 @@ code; a web preview existed, but it kept everything in memory and could not reac
      Content Security Policy (`script-src 'self'`, no inline scripts);
    - a **service worker** (`sw.js`, written after the export by `scripts/write-service-worker.mjs`)
      precaches every file of the build, so the app starts offline. The API is never cached. A
-     new version waits until the app is closed, so a running app never mixes two builds.
+     new version waits until the app is closed, so a running app never mixes two builds; once it
+     is downloaded, Home offers "Aktualizovat" (`src/core/pwa/app-update.ts`), which lets it take
+     over and reloads the app. An app left open is checked again when it comes back to the screen
+     (at most every 30 minutes).
 3. **Installable:** web manifest, icons, iOS meta tags (`public/index.html`); the Home tab shows
    how to add the app to the home screen (Safari: Sdílet → Přidat na plochu; Chrome: install
    prompt) until it is installed or dismissed.

@@ -6,6 +6,10 @@ All notable project changes. Format based on [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- 2026-12-06 — Web app on iPhone: the tab bar ran under the home indicator (the bar for swiping
+  home covered Domů, Lekce…). Expo Router reports zero safe-area insets on the web; the web app
+  now measures the browser's own (`src/core/ui/screen-edges.web.tsx`), so the tab bar, headers
+  and footers keep clear of the home indicator, the notch and the rounded corners.
 - 2026-11-26 — Studio "Můj účet": the browser's password manager filled in the current
   password by itself, so anyone with the browser open could change it. The field is now typed
   by hand (no autofill).
@@ -31,6 +35,9 @@ All notable project changes. Format based on [Keep a Changelog](https://keepacha
 
 ### Added
 
+- 2026-12-06 — Web app: when a new version is downloaded, Home shows "Je tu nová verze
+  aplikace" with **Aktualizovat**, which switches to it at once (lessons, progress and the
+  session stay). An app left open is checked again when it comes back to the screen.
 - 2026-11-27 — **Student app on the web** (ADR-0019): an installable web app (PWA) at
   `app.rici.esprog.eu` from the same code — lessons, progress and the session kept in the
   browser (IndexedDB, localStorage), a service worker so it starts offline, manifest and icons

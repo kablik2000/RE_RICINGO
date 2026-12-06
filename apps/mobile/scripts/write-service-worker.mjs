@@ -42,9 +42,15 @@ const CACHE = 'rici-app-${version}';
 const PRECACHE = ${JSON.stringify(urls, null, 2)};
 
 self.addEventListener('install', (event) => {
-  // A new version waits until every window of the old one is closed, so a running app never
-  // loads files of another build.
+  // A new version waits until every window of the old one is closed (or the student taps
+  // "Aktualizovat"), so a running app never loads files of another build.
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
+});
+
+// The app asks the waiting version to take over when the student taps "Aktualizovat"; the app
+// then reloads itself (src/core/pwa/app-update.ts).
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') void self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {

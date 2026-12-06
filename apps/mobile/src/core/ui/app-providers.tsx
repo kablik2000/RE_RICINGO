@@ -14,6 +14,8 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
 
+import { ScreenEdges } from './screen-edges';
+
 /** Navigation chrome (native headers, screen background) derived from our design tokens. */
 function toNavigationTheme(scheme: ColorSchemeName): NavigationTheme {
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
@@ -59,8 +61,10 @@ function NavigationThemeBridge({ children }: { children: ReactNode }) {
  */
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider>
-      <NavigationThemeBridge>{children}</NavigationThemeBridge>
-    </ThemeProvider>
+    <ScreenEdges>
+      <ThemeProvider>
+        <NavigationThemeBridge>{children}</NavigationThemeBridge>
+      </ThemeProvider>
+    </ScreenEdges>
   );
 }
