@@ -35,6 +35,47 @@ const appEnv = resolveAppEnv(rawAppEnv);
 const rawApiUrl: unknown = process.env.RICI_API_URL;
 const apiUrl = typeof rawApiUrl === 'string' && rawApiUrl !== '' ? rawApiUrl : undefined;
 
+/**
+ * The release the app is built for: the version of the tag vX.Y.Z, passed as `RICI_VERSION` by
+ * the release builds (web image, APK script). One number for every way out, shown in Profil.
+ * Local builds without a release say 0.0.0.
+ */
+const DEV_VERSION = '0.0.0';
+const RELEASE_VERSION = /^(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.]+)?$/;
+
+export function resolveAppVersion(raw: unknown): string {
+  if (raw === undefined || raw === '') {
+    return DEV_VERSION;
+  }
+  if (typeof raw !== 'string' || !RELEASE_VERSION.test(raw)) {
+    throw new Error(
+      `Invalid RICI_VERSION ${JSON.stringify(raw)}. Expected a release such as 1.2.0.`,
+    );
+  }
+  return raw;
+}
+
+/**
+ * Android's version code from the release: 1.2.3 → 10203. It grows with every release, so a new
+ * APK installs over the old one (ADR-0016). Minor and patch stay below 100.
+ */
+export function androidVersionCode(version: string): number {
+  const match = RELEASE_VERSION.exec(version);
+  if (!match) {
+    throw new Error(`Not a release version: ${version}`);
+  }
+  const major = Number(match[1]);
+  const minor = Number(match[2]);
+  const patch = Number(match[3]);
+  if (minor > 99 || patch > 99) {
+    throw new Error(`Minor and patch must stay below 100 for the Android version code: ${version}`);
+  }
+  return Math.max(1, major * 10000 + minor * 100 + patch);
+}
+
+const rawVersion: unknown = process.env.RICI_VERSION;
+const appVersion = resolveAppVersion(rawVersion);
+
 /** Name shown under the app icon and in the app switcher (owner decision 2026-11-23). */
 const APP_DISPLAY_NAME = 'Italština RICI';
 const APP_NAMES: Readonly<Record<AppEnv, string>> = {
@@ -64,7 +105,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: APP_NAMES[appEnv],
   slug: 'ricingo',
-  version: '0.1.0',
+  version: appVersion,
   orientation: 'portrait',
   scheme: 'ricingo',
   userInterfaceStyle: 'automatic',
@@ -75,6 +116,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     package: appId,
+    versionCode: androidVersionCode(appVersion),
     adaptiveIcon: {
       backgroundColor: BRAND_RED,
       foregroundImage: './assets/images/android-icon-foreground.png',

@@ -291,7 +291,8 @@ Order: each step is usable on its own.
 - [x] Application ID `eu.esprog.rici`; release key (keystore outside the repo, `~/.gradle/gradle.properties`), config plugin `with-android-release-signing` (+ test), build script `apps/mobile/scripts/build-release-apk.ps1`, guide `docs/setup/ANDROID_APK.md`.
 - [x] Download page `deploy/www/app` (brand style, self-hosted fonts, real QR code, install steps, iPhone "Připravujeme"); Caddy serves `/app/` from `/srv/www/rici-app`.
 - [ ] Back up the release keystore and `gradle.properties` outside this computer (owner).
-- [ ] Android `versionCode` policy and an in-app notice when a newer APK is available.
+- [x] Android `versionCode` policy: derived from the release tag (1.2.3 → 10203, `app.config.ts`), the APK script takes the latest tag (2026-12-06).
+- [ ] In-app notice when a newer APK is available.
 - [ ] App palette to the brand red `#D2454B` (`packages/design-system` palette, Q-10).
 - [ ] iPhone: Apple Developer account → TestFlight / App Store (Q-9, Q-16).
 

@@ -1,4 +1,4 @@
-import { resolveAppEnv } from '../../../app.config';
+import { androidVersionCode, resolveAppEnv, resolveAppVersion } from '../../../app.config';
 import { parseAppConfig, resolveContentApiUrl } from './app-config';
 import { APP_ENVS } from './app-env';
 
@@ -80,5 +80,28 @@ describe('app.config.ts environment resolution', () => {
 
   it('rejects environments unknown to the app', () => {
     expect(() => resolveAppEnv('staging')).toThrow(/Invalid APP_ENV/);
+  });
+});
+
+describe('app.config.ts version', () => {
+  it('uses the release being built', () => {
+    expect(resolveAppVersion('0.3.1')).toBe('0.3.1');
+    expect(resolveAppVersion('1.0.0-rc.1')).toBe('1.0.0-rc.1');
+  });
+
+  it('says 0.0.0 for a local build without a release', () => {
+    expect(resolveAppVersion(undefined)).toBe('0.0.0');
+  });
+
+  it('rejects something that is not a release version', () => {
+    expect(() => resolveAppVersion('v0.3.1')).toThrow(/Invalid RICI_VERSION/);
+  });
+
+  it('gives Android a version code that grows with every release', () => {
+    expect(androidVersionCode('0.0.0')).toBe(1);
+    expect(androidVersionCode('0.3.1')).toBe(301);
+    expect(androidVersionCode('0.4.0')).toBeGreaterThan(androidVersionCode('0.3.99'));
+    expect(androidVersionCode('1.2.3')).toBe(10203);
+    expect(() => androidVersionCode('1.100.0')).toThrow(/below 100/);
   });
 });

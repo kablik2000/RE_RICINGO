@@ -23,6 +23,9 @@ RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
 COPY tsconfig.base.json ./
 COPY packages ./packages
 COPY apps/mobile ./apps/mobile
+# The release being built (tag vX.Y.Z without the v), shown in the app's Profil.
+ARG RICI_VERSION
+ENV RICI_VERSION=${RICI_VERSION}
 RUN pnpm --filter @ricingo/mobile build:web
 
 FROM caddy:2-alpine AS runtime

@@ -21,8 +21,9 @@ ID aplikace je `eu.esprog.rici` a už se nesmí měnit (`apps/mobile/app.config.
 
 ## Nová verze APK
 
-1. Zvýšit `version` v `apps/mobile/app.config.ts` (a `android.versionCode`, až bude přidán)
-   — jinak Android novou verzi přes starou nenainstaluje.
+1. APK dostane číslo posledního vydání (tag `vX.Y.Z`, stejné jako webová aplikace) a z něj
+   `versionCode` (1.2.3 → 10203), takže se nová verze nainstaluje přes starou. Pro APK s novými
+   změnami tedy nejdřív vydat novou verzi (tag), pak stavět.
 2. V PowerShellu (spouštět ve vlastním terminálu, ne v sandboxu — Gradle potřebuje lokální
    spojení):
 

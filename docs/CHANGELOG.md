@@ -6,6 +6,10 @@ All notable project changes. Format based on [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- 2026-12-06 — Profil showed "Verze aplikace 0.1.0" in every release: the version was written in
+  `app.config.ts`. It now comes from the release tag (`RICI_VERSION`, passed by the release
+  workflow to the web image and by the APK script from the latest tag), and Android's
+  `versionCode` follows from it (1.2.3 → 10203). Local builds say 0.0.0.
 - 2026-12-06 — Web app on iPhone: the tab bar ran under the home indicator (the bar for swiping
   home covered Domů, Lekce…). Expo Router reports zero safe-area insets on the web; the web app
   now measures the browser's own (`src/core/ui/screen-edges.web.tsx`), so the tab bar, headers

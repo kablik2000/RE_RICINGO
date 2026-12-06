@@ -12,6 +12,12 @@ if (-not (Select-String -Path $gradleProps -Pattern '^RICI_RELEASE_STORE_FILE=' 
 
 $env:APP_ENV = 'production'
 $env:RICI_API_URL = 'https://api.rici.esprog.eu'
+# The APK carries the version of the latest release tag (vX.Y.Z), like the web app; Android's
+# version code follows from it (app.config.ts), so a newer APK installs over the old one.
+$tag = git -C $mobile describe --tags --abbrev=0 --match 'v[0-9]*'
+if ($LASTEXITCODE -ne 0 -or -not $tag) { throw 'No release tag vX.Y.Z found (git describe).' }
+$env:RICI_VERSION = $tag.TrimStart('v')
+Write-Host "Version: $env:RICI_VERSION"
 
 Push-Location $mobile
 try {
